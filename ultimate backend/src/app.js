@@ -89,4 +89,23 @@ res.starus(500).json({
     })
 
 
+
+app.patch('/notes/:id', async (req,res)=>
+{
+    const id = req.params.id 
+    const description = req.body.description
+    await noteModel.findByIdAndUpdate({
+        _id : id
+    },
+    {
+        description : description
+    })
+    res.status(200).json({  
+
+        message : "note updated successfully"
+    })
+
+})
+
+
 module.exports = app
