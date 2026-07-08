@@ -1,9 +1,14 @@
 const mongoose = require("mongoose");
 
-
 async function connectDB() {
-    await mongoose.connect("mongodb+srv://x:gShsFSbfmM5HEIwI@backendyt.geq9r41.mongodb.net/halley")
-    console.log("Database connected successfully")
+  const mongoUri = process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    throw new Error("MONGO_URI is not defined");
+  }
+
+  await mongoose.connect(mongoUri);
+  console.log("Database connected successfully");
 }
 
-module.exports = connectDB
+module.exports = connectDB;

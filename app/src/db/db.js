@@ -1,13 +1,19 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 async function connectDB() {
-    try {
-        await mongoose.connect('mongodb+srv://x:gShsFSbfmM5HEIwI@backendyt.geq9r41.mongodb.net/project1');
-        console.log('Database connected successfully');
-    } catch (error) {
-        console.error('Database connection failed:', error.message);
-        throw error;
+  try {
+    const mongoUri = process.env.MONGODB_URI;
+
+    if (!mongoUri) {
+      throw new Error("MONGODB_URI is not set");
     }
+
+    await mongoose.connect(mongoUri);
+    console.log("Database connected successfully");
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    throw error;
+  }
 }
 
 module.exports = connectDB;
